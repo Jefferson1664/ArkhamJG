@@ -198,7 +198,7 @@ input[type="search"]:focus, select:focus { outline: 2px solid var(--accent-2); o
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
   gap: 12px;
   margin-top: 12px;
 }
@@ -358,7 +358,7 @@ input[type="search"]:focus, select:focus { outline: 2px solid var(--accent-2); o
   }
   .modal-box { grid-template-columns: 1fr; }
   .modal-media img { max-width: 220px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 }
 
 @media print {
