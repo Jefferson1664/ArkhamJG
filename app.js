@@ -368,6 +368,11 @@ function cardTile(c) {
   });
   d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(c); } });
   d.querySelector('.own').addEventListener('click', () => toggleOwn(c.code));
+  const img = d.querySelector('.thumb img');
+  const markLandscape = () => {
+    if (img.naturalWidth > img.naturalHeight) { img.classList.add('landscape'); d.classList.add('landscape'); }
+  };
+  if (img.complete && img.naturalWidth) markLandscape(); else img.addEventListener('load', markLandscape);
   return d;
 }
 
