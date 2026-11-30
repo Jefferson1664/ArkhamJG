@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue FR — Horreur à Arkham (JCE)</title>
+<meta name="description" content="Toutes les cartes françaises d'Horreur à Arkham JCE : par boîte, classe et type, recto/verso, avec le nombre d'exemplaires de chaque carte dans l'édition vendue.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%99%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🦑</span>
+    <div>
+      <h1>Horreur à Arkham <span class="h1-sub">JCE — Catalogue des cartes en français</span></h1>
+      <p class="subtitle">Toutes les cartes, classées par boîte / classe / type · recto-verso quand la carte en a un · nombre d'exemplaires de chaque carte dans l'édition vendue.</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="owned-count" class="owned-count" title="Cartes marquées comme possédées (stocké dans votre navigateur)">★ 0</span>
+    <button id="btn-export" class="btn" type="button" title="Liste texte de la sélection, imprimable / exportable en PDF via votre navigateur (aucune image de carte)">🖨 Exporter la sélection en PDF</button>
+  </div>
+</header>
+
+<div id="loader" class="loader">
+  <div class="spinner" aria-hidden="true"></div>
+  <div id="loader-text" class="loader-text">Chargement…</div>
+  <progress id="loader-bar" max="100" value="0"></progress>
+  <p class="loader-note">Données servies en direct par l'API publique de fr.arkhamdb.com — connexion Internet requise.</p>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-block">
+      <h2>Boîtes &amp; cycles</h2>
+      <div class="pack-search">
+        <input id="pack-filter" type="search" placeholder="Filtrer les boîtes…" aria-label="Filtrer les boîtes">
+        <button id="pack-clear" class="btn ghost small" type="button">Tout afficher</button>
+      </div>
+      <div id="pack-tree" class="pack-tree"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="filterbar">
+      <input id="q" type="search" placeholder="Rechercher : nom FR/EN, texte, trait, n° de carte…" aria-label="Recherche">
+      <select id="f-faction" aria-label="Classe"><option value="">Toutes les classes</option></select>
+      <select id="f-type" aria-label="Type"><option value="">Tous les types</option></select>
+      <select id="f-cost" aria-label="Coût"><option value="">Tous les coûts</option></select>
+      <select id="f-xp" aria-label="Niveau XP"><option value="">Tous les niveaux</option></select>
+      <select id="f-kind" aria-label="Joueur ou rencontre">
+        <option value="all">Toutes les cartes</option>
+        <option value="player">Cartes joueur</option>
+        <option value="encounter">Cartes de rencontre (scénarios)</option>
+      </select>
+      <select id="f-group" aria-label="Groupement">
+        <option value="pack">Grouper : par boîte</option>
+        <option value="faction">Grouper : par classe</option>
+        <option value="type">Grouper : par type</option>
+      </select>
+      <select id="f-sort" aria-label="Tri">
+        <option value="position">Tri : ordre de la boîte</option>
+        <option value="name">Tri : nom A→Z</option>
+        <option value="cost">Tri : coût</option>
+        <option value="xp">Tri : niveau XP</option>
+        <option value="quantity">Tri : exemplaires</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="f-owned"> possédées seules</label>
+      <label class="chk"><input type="checkbox" id="f-double"> recto-verso seules</label>
+      <button id="btn-reset" class="btn ghost" type="button">Réinitialiser</button>
+    </div>
+    <div id="stats" class="stats"></div>
+    <div id="results" class="results"></div>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Détail de la carte">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Fermer">✕</button>
+    <div class="modal-media">
+      <div class="rv-toggle" id="rv-toggle"></div>
+      <img id="modal-img" alt="">
+    </div>
+    <div class="modal-info" id="modal-info"></div>
+  </div>
+</div>
+
+<div id="print-area" aria-hidden="true"></div>
+
+<footer class="footer">
+  <p>Site de fan, non commercial et non affilié à Fantasy Flight Games / Asmodee. « Horreur à Arkham » et « Arkham Horror: The Card Game » sont des marques déposées de Fantasy Flight Games. Textes et images servis en direct par l'API publique d'<a href="https://fr.arkhamdb.com" rel="noopener">ArkhamDB (fr.arkhamdb.com)</a>.</p>
+  <p>Ce site est un <b>catalogue de consultation</b> : il ne fournit volontairement <b>aucune planche imprimable des cartes</b> (reproduire les cartes d'une boîte est interdit par le droit d'auteur). Le bouton « Exporter en PDF » produit une <b>liste texte</b> (noms, quantités, boîtes) de la sélection courante ou de votre collection.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
