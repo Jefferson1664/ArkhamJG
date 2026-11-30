@@ -17,7 +17,7 @@ python3 -m http.server 8000
 ```
 puis ouvrir <http://127.0.0.1:8000>.
 
-Une connexion Internet est nécessaire : les données et les images sont servies en direct par l'API publique d'ArkhamDB sur l'hôte français `https://fr.arkhamdb.com/api/public/...` (CORS ouvert) et les images des cartes FR sur `https://fr.arkhamdb.com/bundles/cards/....png`. Recharger la page suffit à mettre à jour (aucun cache embarqué).
+Une connexion Internet est nécessaire : les données (textes FR) sont servies en direct par l'API publique d'ArkhamDB sur l'hôte français `https://fr.arkhamdb.com/api/public/...` (CORS ouvert). Les **images des cartes en français** sont servies par le CDN du projet ArkhamHorror : `https://assets.arkhamhorror.app/img/arkham/fr/cards/<code>.avif` (ArkhamDB ne propose que des visuels anglais, même sur `fr.arkhamdb.com`) ; en cas d'indisponibilité, l'image anglaise d'ArkhamDB est utilisée en repli. Recharger la page suffit à mettre à jour (aucun cache embarqué).
 
 ## Source des données et droits
 

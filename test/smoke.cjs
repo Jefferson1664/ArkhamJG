@@ -40,10 +40,15 @@ const act = normCard({
 
 assert.strictEqual(roland.img, 'https://fr.arkhamdb.com/bundles/cards/01001.png');
 assert.strictEqual(roland.backImg, 'https://fr.arkhamdb.com/bundles/cards/01001b.png');
+assert.strictEqual(roland.imgFr, 'https://assets.arkhamhorror.app/img/arkham/fr/cards/01001.avif');
+assert.strictEqual(roland.backImgFr, 'https://assets.arkhamhorror.app/img/arkham/fr/cards/01001b.avif');
+assert.strictEqual(knife.imgFr, 'https://assets.arkhamhorror.app/img/arkham/fr/cards/01086.avif');
+assert.strictEqual(knife.imgFr.includes('arkhamdb.com'), false);
 assert.ok(hasVerso(roland));
 assert.ok(hasVerso(act));
 assert.ok(!hasVerso(knife));
 assert.ok(versoOf(act).img.endsWith('02122b.png'));
+assert.ok(versoOf(act).imgFr.endsWith('02122b.avif'));
 assert.ok(roland.encounter === false);
 assert.ok(ghoul.encounter === true);
 assert.ok(act.encounter === true);

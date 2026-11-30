@@ -52,6 +52,19 @@ function imgUrl(c) {
   return '';
 }
 
+const IMG_FR = 'https://assets.arkhamhorror.app/img/arkham/fr/cards/';
+
+function frImg(raw) {
+  if (!raw || !raw.imagesrc) return '';
+  const base = String(raw.imagesrc).split('/').pop().replace(/\.(png|jpe?g)$/i, '');
+  return IMG_FR + base + '.avif';
+}
+
+function setImg(imgEl, frUrl, fallbackUrl) {
+  imgEl.onerror = () => { imgEl.onerror = null; if (fallbackUrl && imgEl.src !== fallbackUrl) imgEl.src = fallbackUrl; };
+  imgEl.src = frUrl || fallbackUrl || '';
+}
+
 function normCard(c) {
   return {
     raw: c,
@@ -79,7 +92,9 @@ function normCard(c) {
     flavor: c.flavor || '',
     doubleSided: !!c.double_sided,
     img: imgUrl(c),
+    imgFr: frImg(c),
     backImg: c.backimagesrc ? HOST + c.backimagesrc : null,
+    backImgFr: c.backimagesrc ? frImg({ imagesrc: c.backimagesrc }) : null,
     backName: c.back_name || '',
     backText: c.back_text || '',
     backFlavor: c.back_flavor || '',
@@ -88,7 +103,9 @@ function normCard(c) {
       name: c.linked_card.name || '',
       text: c.linked_card.text || '',
       img: imgUrl(c.linked_card),
-      backImg: c.linked_card.backimagesrc ? HOST + c.linked_card.backimagesrc : null
+      imgFr: frImg(c.linked_card),
+      backImg: c.linked_card.backimagesrc ? HOST + c.linked_card.backimagesrc : null,
+      backImgFr: c.linked_card.backimagesrc ? frImg({ imagesrc: c.linked_card.backimagesrc }) : null
     } : null,
     encounter: !!c.encounter_set_code || c.type_code === 'act' || c.type_code === 'agenda',
     encounterSet: c.encounter_set_name || '',
@@ -123,13 +140,14 @@ function versoOf(c) {
   if (c.linked) {
     return {
       img: c.linked.img || c.linked.backImg || '',
+      imgFr: c.linked.imgFr || c.linked.backImgFr || '',
       name: c.linked.name || 'Verso',
       text: c.linked.text || '',
       flavor: ''
     };
   }
   if (c.backImg) {
-    return { img: c.backImg, name: c.backName || 'Verso', text: c.backText || '', flavor: c.backFlavor || '' };
+    return { img: c.backImg, imgFr: c.backImgFr || '', name: c.backName || 'Verso', text: c.backText || '', flavor: c.backFlavor || '' };
   }
   return null;
 }
@@ -356,7 +374,7 @@ function cardTile(c) {
   if (c.cost != null) meta.push('coût ' + c.cost);
   if (c.xp != null && c.typeCode !== 'investigator') meta.push(c.xp + ' XP');
   d.innerHTML =
-    '<div class="thumb"><img loading="lazy" src="' + esc(c.img) + '" alt="' + esc(c.name) + '"></div>' +
+    '<div class="thumb"><img loading="lazy" alt="' + esc(c.name) + '"></div>' +
     '<div class="cmeta"><span class="cname">' + esc(c.name) + '</span>' +
     '<span class="ctype">' + esc(meta.join(' · ')) + '</span></div>' +
     '<span class="qty" title="Exemplaires dans « ' + esc(c.packName) + ' »">×' + c.quantity + '</span>' +
@@ -369,6 +387,7 @@ function cardTile(c) {
   d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(c); } });
   d.querySelector('.own').addEventListener('click', () => toggleOwn(c.code));
   const img = d.querySelector('.thumb img');
+  setImg(img, c.imgFr, c.img);
   const markLandscape = () => {
     if (img.naturalWidth > img.naturalHeight) { img.classList.add('landscape'); d.classList.add('landscape'); }
   };
@@ -463,8 +482,8 @@ function bindModalOwn() {
 function updateModalMedia() {
   const v = versoOf(modalCard);
   const imgEl = el('modal-img');
-  if (modalSide === 'back' && v && v.img) { imgEl.src = v.img; imgEl.alt = v.name; }
-  else { imgEl.src = modalCard.img; imgEl.alt = modalCard.name; }
+  if (modalSide === 'back' && v && v.img) { setImg(imgEl, v.imgFr, v.img); imgEl.alt = v.name; }
+  else { setImg(imgEl, modalCard.imgFr, modalCard.img); imgEl.alt = modalCard.name; }
   document.querySelectorAll('#rv-toggle .rv-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.side === modalSide);
   });
@@ -603,7 +622,7 @@ async function boot() {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { formatText, matches, applyFilters, sortCards, groupCards, normCard, hasVerso, versoOf, ICONS, DEFAULT_FILTERS, state };
+  module.exports = { formatText, matches, applyFilters, sortCards, groupCards, normCard, hasVerso, versoOf, frImg, ICONS, DEFAULT_FILTERS, state };
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
